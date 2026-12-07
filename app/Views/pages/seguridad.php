@@ -10,7 +10,7 @@
               <p class="hero-subtitle fade-in-up">Instalación de cámaras para hogares y negocios: cobertura, grabación y acceso remoto según las necesidades de tu inmueble. Revisamos el espacio para definir equipos y cableado.</p>
               <div class="hero-actions fade-in-up">
                 <a href="/#contacto" class="btn btn-primary-custom"><i class="bi bi-chat-dots"></i> Cotizar Instalación</a>
-                <a href="#instalaciones" class="btn btn-outline-custom">Ver instalaciones industriales</a>
+                <a href="#instalaciones" class="btn btn-outline-custom">Ver instalaciones</a>
               </div>
             </div>
           </div>
@@ -21,7 +21,7 @@
       </div>
     </section>
 
-    <?= $view->render('partials/security-gallery', ['photos' => $page['gallery']]) ?>
+    <?= $view->render('partials/security-gallery', ['installations' => $page['gallery']]) ?>
     <?= $view->render('partials/service-scope', compact('page')) ?>
 
     <section class="services-section section-padding" style="background-color: var(--bg-subtle);">

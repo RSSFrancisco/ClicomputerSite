@@ -20,6 +20,7 @@ foreach ([
     'CCTV' => '/seguridad.html', 'Wi-Fi' => '/redes.html', 'wifi' => '/redes.html',
     'pc' => '/soporte-tecnico.html', 'reparación de computadora' => '/soporte-tecnico.html',
     'instalaciones industriales' => '/seguridad.html#industrialPhotos',
+    'aeropista' => '/seguridad.html#aeropistaPhotos',
     'ceopi' => '/proyectos.html#proyecto-ceopi', 'facturación' => '/proyectos.html#proyecto-facturacion',
     'contacto' => '/contacto.html',
 ] as $query => $expected) {

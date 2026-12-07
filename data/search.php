@@ -22,6 +22,9 @@ return [
         ['url' => '/seguridad.html#industrialPhotos', 'title' => 'Instalaciones industriales', 'icon' => 'bi-building',
             'description' => 'Fotografías de cámaras, montaje y monitoreo en un entorno industrial.',
             'keywords' => 'instalaciones industriales fotografías fotos galería montaje bodega nave'],
+        ['url' => '/seguridad.html#aeropistaPhotos', 'title' => 'Instalación residencial en zona Aeropista', 'icon' => 'bi-house-lock',
+            'description' => 'Fotografías de instalación de cámaras Wi-Fi cerca de la aeropista en Córdoba, Veracruz.',
+            'keywords' => 'instalación residencial aeropista córdoba veracruz casa vivienda wifi cámara domo fotografías fotos galería'],
     ],
     // Se normalizan también los documentos: "wifi" y "redes" comparten una palabra.
     'synonyms' => [

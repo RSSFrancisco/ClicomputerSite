@@ -15,7 +15,7 @@
     <?php if (isset($page['website'])): ?><p><a class="btn btn-outline-custom" href="<?= e($page['website']) ?>" target="_blank" rel="noopener noreferrer">Visitar el sitio de CEOPI</a></p><?php endif ?>
   </div>
 </div>
-<?php if (isset($page['gallery'])): ?><?= $view->render('partials/security-gallery', ['photos' => $page['gallery']]) ?><?php endif ?>
+<?php if (isset($page['gallery'])): ?><?= $view->render('partials/security-gallery', ['installations' => $page['gallery']]) ?><?php endif ?>
 <div class="container"><aside class="editorial-related" aria-label="Servicios y lecturas relacionadas">
   <h2>Continúa con tu proyecto</h2><div class="content-links">
     <?php foreach ($page['related'] as $related): ?><a href="/<?= e($related['file']) ?>"><?= e($related['label']) ?></a><?php endforeach ?>
