@@ -12,8 +12,8 @@ $installations = $installations ?? $photos ?? [];
         ?>
         <div class="accordion-item">
           <h2 class="accordion-header" id="<?= e($installation['header_id']) ?>">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-              data-bs-target="#<?= e($installation['id']) ?>" aria-expanded="false" aria-controls="<?= e($installation['id']) ?>">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+              data-bs-target="#<?= e($installation['id']) ?>" aria-expanded="true" aria-controls="<?= e($installation['id']) ?>">
               <span class="security-installations-icon" aria-hidden="true"><i class="bi <?= e($installation['icon']) ?>"></i></span>
               <span class="security-installations-label">
                 <span class="security-installations-title"><?= e($installation['title']) ?></span>
@@ -21,7 +21,7 @@ $installations = $installations ?? $photos ?? [];
               </span>
             </button>
           </h2>
-          <div id="<?= e($installation['id']) ?>" class="accordion-collapse collapse" role="region" aria-labelledby="<?= e($installation['header_id']) ?>">
+          <div id="<?= e($installation['id']) ?>" class="accordion-collapse collapse show" role="region" aria-labelledby="<?= e($installation['header_id']) ?>">
             <div class="accordion-body">
               <p class="mb-4"><?= e($installation['intro']) ?></p>
               <div class="security-gallery-grid<?= $isUniform ? ' security-gallery-grid--uniform' : '' ?>">
