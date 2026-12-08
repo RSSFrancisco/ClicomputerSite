@@ -5,9 +5,11 @@
 
   $(function () {
     function openLinkedGallery() {
-      const gallery = document.getElementById('industrialPhotos');
-      if (window.location.hash !== '#industrialPhotos' || !gallery || !window.bootstrap.Collapse) return;
-      const scroll = () => document.getElementById('instalaciones').scrollIntoView({ block: 'start' });
+      const hash = window.location.hash;
+      if (!hash || hash.length < 2 || !window.bootstrap.Collapse) return;
+      const gallery = document.getElementById(hash.slice(1));
+      if (!gallery || !gallery.matches('.security-installations .accordion-collapse')) return;
+      const scroll = () => (gallery.closest('.accordion-item') || document.getElementById('instalaciones')).scrollIntoView({ block: 'start' });
       // El buscador puede enlazar al contenido cerrado: se abre antes de desplazar la página.
       if (gallery.classList.contains('show')) scroll();
       else {
