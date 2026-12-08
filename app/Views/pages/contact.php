@@ -18,6 +18,17 @@
         <a id="contactWhatsApp" class="btn btn-primary-custom w-100 mb-3" href="<?= e($whatsapp) ?>" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp" aria-hidden="true"></i> Escribir por WhatsApp</a>
         <p><?= e($site['telephone_display']) ?></p>
         <p class="mb-0"><?= e($site['hours_display']) ?>.</p>
+        <?php if (empty($whatsappUrl)): ?>
+        <div class="wa-presets" data-wa-presets>
+          <p class="wa-presets-label">O elige un tema para prellenar tu mensaje:</p>
+          <div class="wa-preset-list" role="group" aria-label="Temas rápidos de cotización">
+            <button type="button" class="wa-preset-btn" data-wa-text="Hola, quiero cotizar instalación de cámaras de seguridad en Córdoba.">Cámaras de seguridad</button>
+            <button type="button" class="wa-preset-btn" data-wa-text="Hola, necesito soporte técnico o mantenimiento para una computadora.">Soporte técnico PC</button>
+            <button type="button" class="wa-preset-btn" data-wa-text="Hola, me interesa cotizar una página web para mi negocio.">Página web</button>
+            <button type="button" class="wa-preset-btn" data-wa-text="Hola, necesito ayuda con red cableada o Wi-Fi en mi espacio.">Redes y Wi-Fi</button>
+          </div>
+        </div>
+        <?php endif ?>
       </div></div>
       <div class="col-lg-5"><div class="contact-info-card">
         <h3 class="h4">También puedes contactarnos</h3>
