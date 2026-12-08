@@ -38,11 +38,55 @@ const App = (() => {
     });
     showLinkedProject();
   }
+  function initUsecaseSwitcher() {
+    const switcher = document.querySelector('[data-usecase-switcher]');
+    if (!switcher) return;
+    const tabs = Array.from(switcher.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(switcher.querySelectorAll('[role="tabpanel"]'));
+    function activate(tab, moveFocus = false) {
+      tabs.forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute('aria-selected', String(selected));
+        item.setAttribute('tabindex', selected ? '0' : '-1');
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== tab.getAttribute('aria-controls');
+      });
+      if (moveFocus) tab.focus();
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activate(tab));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        event.preventDefault();
+        const next = (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        activate(tabs[next], true);
+      });
+    });
+  }
+  function initWhatsAppPresets() {
+    const container = document.querySelector('[data-wa-presets]');
+    const link = document.getElementById('contactWhatsApp');
+    if (!container || !link) return;
+    const baseHref = link.getAttribute('href').split('?')[0];
+    container.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-wa-text]');
+      if (!button) return;
+      const wasActive = button.classList.contains('is-active');
+      container.querySelectorAll('[data-wa-text]').forEach((item) => item.classList.remove('is-active'));
+      if (wasActive) {
+        link.setAttribute('href', baseHref);
+        return;
+      }
+      button.classList.add('is-active');
+      link.setAttribute('href', baseHref + '?text=' + encodeURIComponent(button.dataset.waText));
+    });
+  }
   function init() {
     const modules = [
       () => ThemeSwitcher.init(), () => NavbarController.init(),
       () => Animations.init(), () => SearchController.init(),
-      initProjectFilters
+      initProjectFilters, initUsecaseSwitcher, initWhatsAppPresets
     ];
     modules.forEach((initModule) => {
       try { initModule(); } catch (error) { console.warn('Clicomputer: mejora opcional no disponible.', error); }
