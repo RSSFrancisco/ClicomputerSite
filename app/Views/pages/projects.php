@@ -25,9 +25,14 @@
         <div class="col-lg-4 col-md-6">
           <div class="project-card fade-in-up" data-category="<?= e($project['category']) ?>" id="proyecto-<?= e($project['id']) ?>">
             <div class="project-card-img">
-              <div style="width:100%;height:100%;background:<?= e($project['background']) ?>;display:flex;align-items:center;justify-content:center;">
-                <i class="bi <?= e($project['icon']) ?>" style="font-size:3rem;color:<?= e($project['color']) ?>"></i>
-              </div>
+              <?php if (isset($project['cover'])): ?>
+                <img src="<?= e(asset($project['cover']['file'])) ?>" alt="<?= e($project['cover']['alt']) ?>"
+                  width="<?= e($project['cover']['width']) ?>" height="<?= e($project['cover']['height']) ?>" decoding="async">
+              <?php else: ?>
+                <div style="width:100%;height:100%;background:<?= e($project['background']) ?>;display:flex;align-items:center;justify-content:center;">
+                  <i class="bi <?= e($project['icon']) ?>" style="font-size:3rem;color:<?= e($project['color']) ?>"></i>
+                </div>
+              <?php endif ?>
               <div class="project-card-overlay">
                 <?php if (isset($project['website'])): ?>
                   <a href="<?= e($project['website']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary-custom btn-sm">Visitar Web</a>
@@ -39,7 +44,9 @@
             <div class="project-card-body">
               <h2 class="h5"><?= e($project['title']) ?></h2>
               <p><?= e($project['description']) ?></p>
-              <?php if ($project['id'] === 'ceopi'): ?><p><a href="/proyecto-web-ceopi.html">Conocer el proyecto de CEOPI</a></p><?php endif ?>
+              <?php if (isset($project['detail'])): ?>
+                <p><a href="/<?= e($project['detail']['file']) ?>"><?= e($project['detail']['label']) ?></a></p>
+              <?php endif ?>
               <div class="d-flex flex-wrap gap-1">
                 <?php foreach ($project['tags'] as $tag): ?><span class="tech-tag"><?= e($tag) ?></span><?php endforeach ?>
               </div>

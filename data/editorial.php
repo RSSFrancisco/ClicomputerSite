@@ -78,6 +78,27 @@ return [
         'related' => [['file' => 'desarrollo-web.html', 'label' => 'Diseño y desarrollo web'], ['file' => 'guia-cotizar-pagina-web.html', 'label' => 'Preparar una cotización web']],
     ],
     [
+        'file' => 'proyecto-sedena.html', 'label' => 'Antena satelital y redes en SEDENA', 'kind' => 'project',
+        'title' => 'Instalación de antena satelital y cableado en SEDENA | Clicomputer',
+        'description' => 'Proyecto de instalación de antena satelital y cableado estructurado para voz y datos en SEDENA. Consulta el alcance y las fotografías del trabajo.',
+        'headline' => 'Antena satelital, cableado estructurado, voz y datos en SEDENA',
+        'intro' => 'Trabajo de instalación realizado en la Secretaría de la Defensa Nacional (SEDENA) e incluido en el portafolio de Clicomputer.',
+        'sections' => ['article'], 'parent' => ['file' => 'proyectos.html', 'label' => 'Proyectos'],
+        'icon' => 'bi-broadcast-pin',
+        'gallery' => require ROOT_PATH . '/data/sedena-gallery.php',
+        'blocks' => [
+            ['title' => 'Alcance de la instalación', 'items' => [
+                'Montaje de una antena satelital en azotea.',
+                'Instalación de cableado estructurado.',
+                'Infraestructura de red para servicios de voz y datos.',
+            ]],
+        ],
+        'related' => [
+            ['file' => 'redes.html', 'label' => 'Redes y cableado estructurado'],
+            ['file' => 'proyectos.html', 'label' => 'Ver todos los proyectos'],
+        ],
+    ],
+    [
         'file' => 'proyecto-videovigilancia.html', 'label' => 'Instalación y monitoreo', 'kind' => 'project',
         'title' => 'Fotografías de instalación de cámaras y monitoreo | Clicomputer',
         'description' => 'Observa detalles de cámaras, montaje, canalización y monitoreo de la galería de instalaciones de Clicomputer. Consulta el servicio de videovigilancia.',
