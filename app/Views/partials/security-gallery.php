@@ -8,7 +8,9 @@ $installations = $installations ?? $photos ?? [];
       <?php foreach ($installations as $installation): ?>
         <?php
         $photosList = $installation['photos'] ?? [];
-        $isUniform = ($installation['layout'] ?? 'featured') === 'uniform';
+        $layout = $installation['layout'] ?? 'featured';
+        $isUniform = in_array($layout, ['uniform', 'landscape'], true);
+        $imageDirectory = $installation['image_directory'] ?? 'assets/img/seguridad';
         ?>
         <div class="accordion-item">
           <h2 class="accordion-header" id="<?= e($installation['header_id']) ?>">
@@ -24,10 +26,10 @@ $installations = $installations ?? $photos ?? [];
           <div id="<?= e($installation['id']) ?>" class="accordion-collapse collapse show" role="region" aria-labelledby="<?= e($installation['header_id']) ?>">
             <div class="accordion-body">
               <p class="mb-4"><?= e($installation['intro']) ?></p>
-              <div class="security-gallery-grid<?= $isUniform ? ' security-gallery-grid--uniform' : '' ?>">
+              <div class="security-gallery-grid<?= $isUniform ? ' security-gallery-grid--uniform' : '' ?><?= $layout === 'landscape' ? ' security-gallery-grid--landscape' : '' ?>">
                 <?php foreach ($photosList as $photo): ?>
                   <?php
-                  $path = 'assets/img/seguridad/' . $photo['file'];
+                  $path = $imageDirectory . '/' . $photo['file'];
                   $full = asset($path . '-960.webp');
                   $small = asset($path . '-480.webp');
                   $desktopSize = $isUniform ? '25vw' : ($photo['id'] === 'monitoreo' ? '60vw' : '40vw');

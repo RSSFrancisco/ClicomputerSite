@@ -3,6 +3,12 @@ declare(strict_types=1);
 
 // Una sola fuente para las tarjetas del portafolio y los resultados de búsqueda.
 return [
+    ['id' => 'sedena', 'category' => 'redes', 'title' => 'Antena satelital, voz y datos en SEDENA',
+        'description' => 'Instalación de una antena satelital y cableado estructurado para servicios de voz y datos en la Secretaría de la Defensa Nacional (SEDENA).',
+        'tags' => ['Antena satelital', 'Cableado estructurado', 'Voz y datos'], 'icon' => 'bi-broadcast-pin',
+        'cover' => ['file' => 'assets/img/sedena/antena-satelital-480.webp', 'width' => 480, 'height' => 360,
+            'alt' => 'Antena satelital instalada en la azotea.'],
+        'detail' => ['file' => 'proyecto-sedena.html', 'label' => 'Ver proyecto y fotografías']],
     ['id' => 'inventarios', 'category' => 'software', 'title' => 'Sistema de Inventarios',
         'description' => 'Aplicación de gestión de inventarios con control de entradas, salidas y reportes en tiempo real.',
         'tags' => ['C#', 'SQL Server', '.NET'], 'icon' => 'bi-kanban', 'color' => 'var(--brand-primary)',
@@ -30,5 +36,6 @@ return [
     ['id' => 'ceopi', 'category' => 'web', 'title' => 'Página Web CEOPI',
         'description' => 'Diseño y desarrollo de página web institucional para la empresa ceopi.com.',
         'tags' => ['HTML5', 'CSS3', 'JavaScript'], 'icon' => 'bi-globe', 'color' => 'var(--accent-purple)',
-        'background' => 'linear-gradient(135deg, rgba(188,140,255,0.2), rgba(75,163,217,0.2))', 'website' => 'https://ceopi.com'],
+        'background' => 'linear-gradient(135deg, rgba(188,140,255,0.2), rgba(75,163,217,0.2))', 'website' => 'https://ceopi.com',
+        'detail' => ['file' => 'proyecto-web-ceopi.html', 'label' => 'Conocer el proyecto de CEOPI']],
 ];
